@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age Verification API for the UK Online Safety Act | Facial Age Estimation</title>
+<meta name="description" content="How to meet the UK Online Safety Act's 'highly effective age assurance' duty with a photo-based age verification API. Facial age estimation is an Ofcom-accepted method. Pay-as-you-go, no image stored.">
+<link rel="canonical" href="https://chrtsouk.github.io/age-verification-api/uk-online-safety-act.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Age Verification API for the UK Online Safety Act">
+<meta property="og:description" content="Meet the UK Online Safety Act's age-assurance duty with facial age estimation — an Ofcom-accepted method. No image stored, pay-as-you-go.">
+<meta property="og:url" content="https://chrtsouk.github.io/age-verification-api/uk-online-safety-act.html">
+<meta property="og:image" content="https://chrtsouk.github.io/age-verification-api/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chrtsouk.github.io/age-verification-api/cover.png">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6;
+         max-width: 820px; margin: 0 auto; padding: 2rem 1.2rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin-bottom: .3rem; }
+  .sub { font-size: 1.15rem; opacity: .85; margin-top: 0; }
+  h2 { margin-top: 2.4rem; }
+  h3 { margin-top: 1.4rem; margin-bottom: .2rem; }
+  pre { background: #1113; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .9rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cta { display: inline-block; margin: .4rem .6rem .4rem 0; padding: .7rem 1.3rem;
+         border: 1px solid currentColor; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid #8884; padding: .4rem .6rem; text-align: left; font-size: .95rem; vertical-align: top; }
+  .note { opacity: .75; font-size: .9rem; }
+  nav.top { font-size: .9rem; margin-bottom: 1.5rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Does the UK Online Safety Act require age verification?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Services that let UK users access pornographic or other harmful content must use highly effective age assurance to keep under-18s out. Ofcom began enforcing these duties for adult sites in 2025. A plain tick-box or self-declared date of birth is not considered highly effective." } },
+    { "@type": "Question", "name": "Is facial age estimation accepted under the Online Safety Act?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Facial age estimation is one of the methods Ofcom lists as capable of being highly effective age assurance, alongside photo-ID matching, open banking, mobile-network checks, credit-card checks and digital identity wallets. The method must be accurate, robust, reliable and fair in practice." } },
+    { "@type": "Question", "name": "Does an age estimation API store the user's photo or biometric data?",
+      "acceptedAnswer": { "@type": "Answer", "text": "This API analyses the photo in memory and drops it; pii_stored is always false. Nothing is retained, which keeps it straightforward under UK GDPR and the Data Protection Act." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="top"><a href="https://chrtsouk.github.io/age-verification-api/">&larr; Age Verification API</a></nav>
+
+<h1>Age Verification API for the UK Online Safety Act</h1>
+<p class="sub">Meet the "highly effective age assurance" duty with photo-based age estimation — no ID stored.</p>
+
+<p>
+  <a class="cta" href="https://api.market/store/northgate-ai/age-verification-ai">Get a key on api.market</a>
+</p>
+
+<p>
+  Under the <strong>UK Online Safety Act 2023</strong>, services that let UK users reach pornographic
+  or other age-inappropriate content have a duty to use <strong>"highly effective age assurance"</strong>
+  to keep under-18s out. Ofcom, the regulator, began enforcing these duties for adult sites in 2025.
+  A plain age tick-box or a typed date of birth is explicitly <em>not</em> treated as highly effective.
+</p>
+
+<h2>What counts as "highly effective age assurance"?</h2>
+<p>
+  Ofcom does not mandate one technology. It lists several methods that can be highly effective when
+  they are accurate, robust, reliable and fair:
+</p>
+<ul>
+  <li><strong>Facial age estimation</strong> — estimate age from a selfie</li>
+  <li>Photo-ID matching</li>
+  <li>Open banking checks</li>
+  <li>Mobile-network-operator age checks</li>
+  <li>Credit-card checks</li>
+  <li>Digital identity wallets</li>
+</ul>
+<p>
+  Facial age estimation is the lowest-friction of these: the user takes one photo, with no document
+  upload and no account linking. That makes it a strong first line, with an ID step kept in reserve for
+  anyone close to the threshold.
+</p>
+
+<h2>How this API fits</h2>
+<p>
+  The <a href="https://chrtsouk.github.io/age-verification-api/">Age Verification API</a> estimates age
+  from a single face photo and returns <code>over_18</code> / <code>over_21</code> flags plus a confidence
+  score. The image is analysed in memory and never stored — <code>pii_stored</code> is always
+  <code>false</code> — so you are not holding biometric data under UK GDPR. For borderline results you can
+  escalate to a document check rather than pass or fail on the estimate alone.
+</p>
+
+<h2>Quick start</h2>
+<pre><code>curl -X POST 'https://prod.api.market/api/v1/northgate-ai/age-verification-ai/v1/estimate' \
+  -H 'x-api-market-key: YOUR_KEY' \
+  -F 'image=@selfie.jpg'</code></pre>
+<pre><code>{
+  "estimated_age": 23.6,
+  "confidence": 0.72,
+  "over_18": true,
+  "over_21": true,
+  "face_detected": true,
+  "pii_stored": false
+}</code></pre>
+
+<h2>Pricing</h2>
+<ul>
+  <li><strong>Free trial</strong> — 50 calls, 7 days.</li>
+  <li><strong>Pay-as-you-go</strong> — $0.002 per successful call, no monthly fee.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Does the UK Online Safety Act require age verification?</h3>
+<p>Yes — services with pornographic or other harmful content must use highly effective age assurance to
+keep under-18s out, and Ofcom began enforcing this for adult sites in 2025. A self-declared date of birth
+is not enough on its own.</p>
+
+<h3>Is facial age estimation accepted?</h3>
+<p>Yes. Ofcom lists facial age estimation as one of the methods that can be highly effective, provided it is
+accurate, robust, reliable and fair in practice.</p>
+
+<h3>Does it store the photo or biometric data?</h3>
+<p>No. The photo is analysed in memory and dropped; <code>pii_stored</code> is always <code>false</code>,
+which keeps it straightforward under UK GDPR and the Data Protection Act.</p>
+
+<p class="note" style="margin-top:2rem">This page is general information about age-assurance options, not legal advice.
+Check your specific duties against Ofcom's current guidance.</p>
+
+<p style="margin-top:2rem">
+  <a class="cta" href="https://api.market/store/northgate-ai/age-verification-ai">Get a key on api.market</a>
+</p>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age Verification API for US State Laws | Adult Content Age Checks</title>
+<meta name="description" content="How to meet US state age-verification laws (Texas, Louisiana, Utah, Virginia and more) with a photo-based age verification API. Age estimation returns over-18 flags, no image stored, pay-as-you-go.">
+<link rel="canonical" href="https://chrtsouk.github.io/age-verification-api/us-state-age-verification.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Age Verification API for US State Laws">
+<meta property="og:description" content="Meet US state age-verification laws with facial age estimation — over-18 flags, no image stored, pay-as-you-go.">
+<meta property="og:url" content="https://chrtsouk.github.io/age-verification-api/us-state-age-verification.html">
+<meta property="og:image" content="https://chrtsouk.github.io/age-verification-api/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chrtsouk.github.io/age-verification-api/cover.png">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6;
+         max-width: 820px; margin: 0 auto; padding: 2rem 1.2rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin-bottom: .3rem; }
+  .sub { font-size: 1.15rem; opacity: .85; margin-top: 0; }
+  h2 { margin-top: 2.4rem; }
+  h3 { margin-top: 1.4rem; margin-bottom: .2rem; }
+  pre { background: #1113; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .9rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cta { display: inline-block; margin: .4rem .6rem .4rem 0; padding: .7rem 1.3rem;
+         border: 1px solid currentColor; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid #8884; padding: .4rem .6rem; text-align: left; font-size: .95rem; vertical-align: top; }
+  .note { opacity: .75; font-size: .9rem; }
+  nav.top { font-size: .9rem; margin-bottom: 1.5rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Which US states require age verification for adult content?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A growing number of states require age verification before access to adult content, including Texas, Louisiana, Utah, Virginia, Arkansas, Mississippi and others. The list keeps expanding, and the US Supreme Court upheld Texas's law in 2025, so more states are expected to follow." } },
+    { "@type": "Question", "name": "Can facial age estimation satisfy US state age-verification laws?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Many state laws require a commercially reasonable age-verification method and accept age estimation or transactional/ID-based checks. Facial age estimation works as a low-friction first line, with an ID step for users near the threshold. Check each state's exact wording, as some specify particular methods." } },
+    { "@type": "Question", "name": "Does an age estimation API keep the user's photo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "This API analyses the photo in memory and drops it; pii_stored is always false. Several state laws explicitly prohibit retaining the identifying information used for the check, which a no-storage estimation API helps with." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="top"><a href="https://chrtsouk.github.io/age-verification-api/">&larr; Age Verification API</a></nav>
+
+<h1>Age Verification API for US State Laws</h1>
+<p class="sub">Meet state age-verification requirements with photo-based age estimation — no image stored.</p>
+
+<p>
+  <a class="cta" href="https://api.market/store/northgate-ai/age-verification-ai">Get a key on api.market</a>
+</p>
+
+<p>
+  A growing number of US states require websites to verify a user's age before granting access to adult
+  content. The list includes <strong>Texas, Louisiana, Utah, Virginia, Arkansas and Mississippi</strong>,
+  among others, and after the US Supreme Court upheld Texas's law in 2025 more states are expected to
+  follow. Most laws call for a <strong>commercially reasonable</strong> age-verification method and
+  prohibit keeping the identifying data used for the check.
+</p>
+
+<h2>What the laws generally expect</h2>
+<ul>
+  <li>A reliable age check before access — not a simple "I am 18" button.</li>
+  <li>An accepted method: <strong>age estimation</strong>, government-ID or transactional verification.</li>
+  <li>In many states, <strong>no retention</strong> of the identifying information used to verify age.</li>
+</ul>
+<p>
+  Exact wording varies by state, so confirm the method and retention rules for each state you serve.
+</p>
+
+<h2>How this API fits</h2>
+<p>
+  The <a href="https://chrtsouk.github.io/age-verification-api/">Age Verification API</a> estimates age
+  from a single face photo and returns <code>over_18</code> / <code>over_21</code> flags with a confidence
+  score. The image is analysed in memory and never stored — <code>pii_stored</code> is always
+  <code>false</code> — which lines up with the no-retention requirements. Use it as a low-friction first
+  line and escalate borderline cases to an ID check.
+</p>
+
+<h2>Quick start</h2>
+<pre><code>curl -X POST 'https://prod.api.market/api/v1/northgate-ai/age-verification-ai/v1/estimate' \
+  -H 'x-api-market-key: YOUR_KEY' \
+  -F 'image=@selfie.jpg'</code></pre>
+<pre><code>{
+  "estimated_age": 23.6,
+  "confidence": 0.72,
+  "over_18": true,
+  "over_21": true,
+  "face_detected": true,
+  "pii_stored": false
+}</code></pre>
+
+<h2>Pricing</h2>
+<ul>
+  <li><strong>Free trial</strong> — 50 calls, 7 days.</li>
+  <li><strong>Pay-as-you-go</strong> — $0.002 per successful call, no monthly fee.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Which US states require age verification for adult content?</h3>
+<p>A growing set, including Texas, Louisiana, Utah, Virginia, Arkansas and Mississippi. After the Supreme
+Court upheld Texas's law in 2025, more states are expected to pass similar rules.</p>
+
+<h3>Can facial age estimation satisfy these laws?</h3>
+<p>Many state laws require a commercially reasonable method and accept age estimation or ID/transactional
+checks. Age estimation works as a low-friction first line; add an ID step for users near the threshold.
+Check each state's exact wording.</p>
+
+<h3>Does it keep the user's photo?</h3>
+<p>No. The photo is analysed in memory and dropped; <code>pii_stored</code> is always <code>false</code>,
+which helps with the no-retention requirements several states impose.</p>
+
+<p class="note" style="margin-top:2rem">This page is general information about age-assurance options, not legal advice.
+Confirm your obligations against each state's current statute.</p>
+
+<p style="margin-top:2rem">
+  <a class="cta" href="https://api.market/store/northgate-ai/age-verification-ai">Get a key on api.market</a>
+</p>
+
+</body>
+</html>
