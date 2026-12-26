@@ -10,6 +10,8 @@ sites.prod.json
 *.jpeg
 *.png
 *.webp
+# ...except the published cover asset
+!docs/cover.png
 
 # os / editor
 .DS_Store
