@@ -127,8 +127,14 @@ face is stored.
 
 **Am I charged for failed calls?** No. Only successful `2xx` responses are billed.
 
-**What does it cost?** There is a free tier on both marketplaces, then pay-as-you-go. See the
-marketplace links above for current pricing.
+**What does it cost?** On api.market: a free trial of 50 calls, then pay-as-you-go at **$0.002
+per successful call** with no monthly fee — you are billed only for successful `2xx` responses.
+See the marketplace links above for current pricing.
+
+**Does it help with the UK Online Safety Act and US state age rules?** Facial age estimation is
+one of the methods regulators accept as part of age assurance under the UK Online Safety Act, and
+it supports the age gating required by US state laws for adult content. Pair it with an ID check
+for high-risk cases.
 
 ## License
 
