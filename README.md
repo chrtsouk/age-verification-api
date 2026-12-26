@@ -15,13 +15,8 @@ threshold.
 
 ## Get a key
 
-The API is sold through two marketplaces. Pick one, subscribe (there is a free tier), and use the
-key they give you:
-
-- **RapidAPI** — `age-verification-ai` *(link added on publish)*
-- **api.market** — `age-verification-ai` *(link added on publish)*
-
-Both point at the same engine. The only difference is the base URL and the name of the auth header.
+Subscribe on **[api.market](https://api.market/store/northgate-ai/age-verification-ai)** (there is a
+free tier) and use the key it gives you.
 
 ## Quick start
 
@@ -62,6 +57,8 @@ You can send the image three ways: a multipart `image` file, a JSON `image_url`,
 A photo with no face returns `"face_detected": false`. A request with no image returns `400`.
 
 ## Code examples
+
+Landing page: <https://chrtsouk.github.io/age-verification-api/>
 
 Full, runnable examples are in [`examples/`](examples/):
 
