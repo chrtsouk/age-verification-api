@@ -1,0 +1,17 @@
+# secrets / keys — never commit
+.env
+*.key
+*_secret*
+sites.json
+sites.prod.json
+
+# local test images
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# os / editor
+.DS_Store
+node_modules/
+__pycache__/
